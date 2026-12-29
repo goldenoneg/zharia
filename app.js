@@ -41,10 +41,10 @@ const FEATURED_PHOTO = {
   caption: 'Gracias por haber sido siempre tú conmigo'
 };
 
-// Gantt timeline range: 2027-01-01 to 2027-05-03 (exclusive, covers full Terapia 6/6 week)
+// Gantt timeline range: 2027-01-01 to 2027-05-05 (slight cushion after Terapia 6/6 ends 2027-05-03)
 const GANTT_RANGE = {
   start: '2027-01-01',
-  end: '2027-05-03',
+  end: '2027-05-05',
   months: [
     { label: 'Enero', start: '2027-01-01', end: '2027-02-01' },
     { label: 'Febrero', start: '2027-02-01', end: '2027-03-01' },
@@ -72,7 +72,7 @@ const GOALS = [
     status: '1.ª sem. feb',
     statusClass: 'status-constante',
     barClass: 'bar-magenta',
-    barLabel: 'Sem 1',
+    barLabel: 'S1',
     startDate: '2027-02-01',
     endDate: '2027-02-08',
     eventUrl: 'https://www.google.com/calendar/event?eid=N3Q3Y3FwZzY0dmttOGVnYnMydThnYWx1ZTQgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
