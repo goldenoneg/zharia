@@ -344,10 +344,10 @@ if (typeof document !== 'undefined') {
       const grid = document.createElement('div');
       grid.className = 'gallery-grid';
 
-      PHOTOS.forEach((photo) => {
+      PHOTOS.forEach((photo, idx) => {
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'photo-card';
+        card.className = `photo-card collage-${idx + 1}`;
         card.innerHTML = `
           <img src="${photo.src}" alt="${photo.alt || 'Recuerdo con Zharia'}" loading="lazy" />
           ${photo.caption ? `<p class="photo-caption">${photo.caption}</p>` : ''}

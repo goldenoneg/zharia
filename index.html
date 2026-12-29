@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Decorative soft floating hearts -->
@@ -92,14 +92,17 @@
         <form id="login-form" class="login-form" novalidate>
           <div class="field-group">
             <label for="password-input" class="field-label">fecha nacimiento-Zharia</label>
+            <p class="field-hint" id="password-hint">Contraseña: tu fecha de nacimiento a 6 dígitos (DDMMAA)</p>
             <div class="input-wrap">
               <input
                 id="password-input"
                 name="password"
                 type="password"
                 inputmode="numeric"
+                maxlength="6"
                 autocomplete="off"
-                placeholder="••••••"
+                placeholder="DDMMAA"
+                aria-describedby="password-hint"
                 required
               />
               <button
@@ -205,7 +208,7 @@
         </article>
       </section>
 
-      <!-- Card 3: Galería de fotos (lista para Google Drive) -->
+      <!-- Card 3: Galería de fotos (collage asimétrico + foto destacada final) -->
       <section class="content-section" id="recuerdos">
         <article class="glass-card gallery-card">
           <div class="section-head">
@@ -217,35 +220,64 @@
         </article>
       </section>
 
-      <!-- Card 4: Carta -->
-      <section class="content-section" id="carta">
+      <!-- Card 4: Mensaje sobre el regalo y agradecimiento -->
+      <section class="content-section" id="agradecimiento">
         <article class="glass-card letter-card">
-          <div class="section-head">
-            <h2 class="section-title">Lo que quiero demostrarte</h2>
-          </div>
-          <div class="letter-body">
+          <div class="letter-body letter-body-left">
             <p>
-              Esto no es con el objetivo de pedirte o rogarte que regreses conmigo, es con el objetivo...
+              El regalo no es con el objetivo de pedirte o rogarte que regreses conmigo Zharia, es un agradecimiento por todos esos momentos Zharia Elena, porque hiciste de mi año algo muy bonito, espero que las disfrutes mucho estando en Guasave ya que las macetas pues no las verás en estos días, espero te duren mucho estas y te estén esperando en tu casa las macetas aún más bonitas.
             </p>
-            <blockquote class="letter-quote">
-              Sé que las cosas no han salido bien, Zharia, pero quiero estar contigo. Déjame demostrártelo, déjame cambiar esta situación, déjame...
-            </blockquote>
+            <p class="letter-highlight">
+              Muchas gracias por tu existencia Zharia.
+            </p>
           </div>
         </article>
       </section>
 
-      <!-- Card 5: Metas y compromisos (Gantt + Google Calendar) -->
-      <section class="content-section" id="metas">
-        <article class="glass-card gantt-card">
+      <!-- Card 5: Carta principal + Diagrama de Gantt integrado -->
+      <section class="content-section" id="carta">
+        <article class="glass-card letter-card">
           <div class="section-head">
-            <h2 class="section-title">Mis metas y compromisos</h2>
-            <p class="section-subtitle">
-              Un plan claro, paso a paso, para cumplir sin falla cada compromiso contigo.
+            <div class="ornament ornament-sm" aria-hidden="true">
+              <span class="sparkle">✦</span>
+              <span class="heart-icon">♥</span>
+              <span class="sparkle">✦</span>
+            </div>
+            <h2 class="section-title">La razón de esta página</h2>
+          </div>
+
+          <div class="letter-body letter-body-left">
+            <p>
+              Ahora quiero hablar de algo importante, la razón de esta página, es para enseñarte algo.
+            </p>
+            <p>
+              Sé que las cosas no han salido bien Zharia pero quiero estar contigo, tienes razón en decir que no es de enorgullecerse el decir siempre la voy a intentar aunque la cague y haga el peor daño, no se trata de eso Zharia, pero sé que hice un daño a nuestra relación y no estoy orgulloso de la persona que he sido al momento de ciertas cosas tratándose de ti y la relación, me arrepiento Zharia, me arrepiento de todo corazón como dice una oración católica porque no fui el hombre que necesitabas, no fui a lo mejor todo lo que tú dijiste Zharia Elena, esto no es con el objetivo de endulzarte el oído o dar mi brazo a torcer ahorita y ya luego quien sabe, te quiero proponer algo real Zharia, algo digamos rígido, en el sentido de que no hay margen de error aquí, sí podrá ser que cierta flexibilidad pero no podrá haber falla en nada porque se establecerán cosas claras y bien definidas, casi que SMART, lo que quiero proponerte y pedirte es una oportunidad de seguir juntos, donde tú puedas ver que todo se cumpla porque para empezar todo tendrá su tiempo y su espacio debido, bien claro, donde si no se cumple algo yo no tendré ni como hacerle y aceptaré el no estar juntos, te pido estar juntos pero donde tú veas claro todo, que no sean promesas que no sean sueños, ni palabras al aire, obviamente va a seguir en desarrollo pero una versión preliminar es esta:
             </p>
           </div>
 
-          <div id="gantt-wrapper" class="gantt-wrapper"></div>
-          <div id="calendar-embed-container" class="calendar-embed hidden"></div>
+          <!-- Diagrama de Gantt integrado justo aquí -->
+          <div class="inline-gantt-block" id="metas">
+            <div class="section-head gantt-subhead">
+              <h3 class="gantt-title">Versión preliminar — Diagrama de metas</h3>
+              <p class="section-subtitle">
+                Un plan claro, paso a paso, para cumplir sin falla cada compromiso contigo.
+              </p>
+            </div>
+
+            <div id="gantt-wrapper" class="gantt-wrapper"></div>
+            <div id="calendar-embed-container" class="calendar-embed hidden"></div>
+          </div>
+
+          <!-- Continuación y cierre de la carta -->
+          <div class="letter-body letter-body-left letter-closing">
+            <p>
+              Aún no sé cómo le voy a hacer para tenerlo en mi celular, muy probablemente tendré que hacer una aplicación o algo, ya ahí yo veré donde tenga todo esto y con recordatorios y otras cosas, con algo bien estructurado, y tú podrás ver también qué está pasando y todo eso.
+            </p>
+            <blockquote class="letter-quote letter-quote-body">
+              Quiero ser el <strong>HOMBRE</strong> que tú buscas Zharia, no quiero perderte y no sé si ya lo hice de una manera definitiva, sé que ni siquiera quieres verme a lo mejor pero te pido que si estás de acuerdo podamos hablar más de esto, que si te parece bien la idea, sin que todavía tengas que aceptar el estar juntos, pueda yo desarrollar más esto, quisiera que en cuanto terminaras de leer esto me dijeras si estás dispuesta a ver el desarrollo de esto, te quiero y te amo.
+            </blockquote>
+            <p class="letter-signature">— Gil</p>
+          </div>
         </article>
       </section>
 
@@ -255,7 +287,7 @@
     </div>
   </main>
 
-  <!-- Lightbox for future photos -->
+  <!-- Lightbox for photos -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
     <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">×</button>
     <figure class="lightbox-figure">
@@ -264,6 +296,6 @@
     </figure>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
