@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, Zharia</title>
+  <meta name="description" content="Un detalle hecho con cariño para Zharia." />
+  <meta name="theme-color" content="#ffd6e8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f765a3'/%3E%3Cstop offset='100%25' stop-color='%23c833c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 47s-15-9.2-15-20.5A8.5 8.5 0 0 1 32 21a8.5 8.5 0 0 1 15 5.5C47 37.8 32 47 32 47z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative soft floating hearts -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <span class="floating-heart fh-1">♥</span>
+    <span class="floating-heart fh-2">♥</span>
+    <span class="floating-heart fh-3">♥</span>
+    <span class="floating-heart fh-4">♥</span>
+    <span class="floating-heart fh-5">♥</span>
+    <span class="floating-heart fh-6">♥</span>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff" aria-hidden="true">
+          <path d="M12 20.5s-8.2-5.1-8.2-11.1A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.2 2.8c0 6-8.2 11.1-8.2 11.1z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Zharia</span>
+    </div>
+
+    <button type="button" id="btn-lock" class="lock-btn hidden" aria-label="Bloquear">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+      <span>Bloquear</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <!-- VIEW 1: Temporary construction screen -->
+    <section id="view-construction" class="view view-centered hidden" aria-label="Sitio en construcción">
+      <div class="glass-card construction-card">
+        <div class="ornament" aria-hidden="true">
+          <span class="sparkle">✦</span>
+          <span class="heart-icon">♥</span>
+          <span class="sparkle">✦</span>
+        </div>
+        <h1 class="hero-title hero-title-sm">Sitio en construcción</h1>
+        <p class="open-pill">Ábrase a las 10:00 PM</p>
+        <p class="construction-copy">
+          Estamos preparando algo muy especial para ti, Zharia.<br />
+          Vuelve a las 10:00 PM.
+        </p>
+
+        <div class="countdown-grid" aria-live="polite">
+          <div class="time-tile tile-compact">
+            <span class="time-value color-horas" id="cd-hours">00</span>
+            <span class="time-label">horas</span>
+          </div>
+          <div class="time-tile tile-compact">
+            <span class="time-value color-minutos" id="cd-minutes">00</span>
+            <span class="time-label">minutos</span>
+          </div>
+          <div class="time-tile tile-compact">
+            <span class="time-value color-segundos" id="cd-seconds">00</span>
+            <span class="time-label">segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Single-password gate -->
+    <section id="view-lock" class="view view-centered hidden" aria-label="Acceso">
+      <div class="glass-card lock-card">
+        <div class="ornament" aria-hidden="true">
+          <span class="sparkle">✦</span>
+          <span class="heart-icon">♥</span>
+          <span class="sparkle">✦</span>
+        </div>
+        <h1 class="hero-title hero-title-sm">Para ti, Zharia</h1>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field-group">
+            <label for="password-input" class="field-label">fecha nacimiento-Zharia</label>
+            <div class="input-wrap">
+              <input
+                id="password-input"
+                name="password"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="••••••"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="toggle-password"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <svg id="eye-icon-show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-icon-hide" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="password-error" class="error-msg hidden" role="alert"></p>
+
+          <button type="submit" id="btn-enter" class="primary-btn">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Main page -->
+    <div id="view-main" class="view hidden">
+      <!-- Hero & Live Clock -->
+      <section class="hero-section" id="inicio">
+        <div class="ornament" aria-hidden="true">
+          <span class="sparkle">✦</span>
+          <span class="heart-icon">♥</span>
+          <span class="sparkle">✦</span>
+        </div>
+        <h1 class="hero-title">Para ti, Zharia</h1>
+
+        <div class="glass-card clock-card">
+          <p class="clock-caption">Gracias por estos</p>
+
+          <div class="counter-grid" id="counter-grid" aria-live="polite">
+            <div class="time-tile">
+              <span class="time-value color-meses" id="t-months">0</span>
+              <span class="time-label">meses</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value color-dias" id="t-days">0</span>
+              <span class="time-label">días</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value color-horas" id="t-hours">00</span>
+              <span class="time-label">horas</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value color-minutos" id="t-minutes">00</span>
+              <span class="time-label">minutos</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value color-segundos" id="t-seconds">00</span>
+              <span class="time-label">segundos</span>
+            </div>
+          </div>
+
+          <p class="clock-caption clock-caption-bottom">
+            que has estado conmigo desde nuestra primera cita.
+          </p>
+
+          <button
+            type="button"
+            id="scroll-down-btn"
+            class="scroll-down-btn"
+            aria-label="Ir a la siguiente sección"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="6 13 12 19 18 13"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card 2: 25 citas y miércoles -->
+      <section class="content-section" id="citas">
+        <article class="glass-card story-card">
+          <div class="ornament ornament-sm" aria-hidden="true">
+            <span class="sparkle">✦</span>
+            <span class="heart-icon">♥</span>
+            <span class="sparkle">✦</span>
+          </div>
+          <h2 class="section-title">25 citas y cada miércoles contigo</h2>
+          <p class="stat-pill">25 citas juntos</p>
+          <div class="story-copy">
+            <p>
+              Gracias por estas 25 citas que llevamos hasta ahora, gracias por todas las veces que te arreglaste, siempre con tanto esfuerzo, para salir.
+            </p>
+            <p>
+              Gracias por todos los miércoles de nosotros que ni siquiera contamos y las veces que nos vimos, gracias por todo lo que diste por mí.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Card 3: Galería de fotos (lista para Google Drive) -->
+      <section class="content-section" id="recuerdos">
+        <article class="glass-card gallery-card">
+          <div class="section-head">
+            <h2 class="section-title">Nuestros recuerdos</h2>
+            <p class="section-subtitle">Fotos de nuestras citas</p>
+          </div>
+
+          <div id="gallery-container" class="gallery-container"></div>
+        </article>
+      </section>
+
+      <!-- Card 4: Carta -->
+      <section class="content-section" id="carta">
+        <article class="glass-card letter-card">
+          <div class="section-head">
+            <h2 class="section-title">Lo que quiero demostrarte</h2>
+          </div>
+          <div class="letter-body">
+            <p>
+              Esto no es con el objetivo de pedirte o rogarte que regreses conmigo, es con el objetivo...
+            </p>
+            <blockquote class="letter-quote">
+              Sé que las cosas no han salido bien, Zharia, pero quiero estar contigo. Déjame demostrártelo, déjame cambiar esta situación, déjame...
+            </blockquote>
+          </div>
+        </article>
+      </section>
+
+      <!-- Card 5: Metas y compromisos (Gantt + Google Calendar) -->
+      <section class="content-section" id="metas">
+        <article class="glass-card gantt-card">
+          <div class="section-head">
+            <h2 class="section-title">Mis metas y compromisos</h2>
+            <p class="section-subtitle">
+              Un plan claro, paso a paso, para cumplir sin falla cada compromiso contigo.
+            </p>
+          </div>
+
+          <div id="gantt-wrapper" class="gantt-wrapper"></div>
+          <div id="calendar-embed-container" class="calendar-embed hidden"></div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>Hecho con todo mi cariño para Zharia <span class="footer-heart" aria-hidden="true">♥</span></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Lightbox for future photos -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
