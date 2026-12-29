@@ -14,62 +14,134 @@ const SITE_CONFIG = {
   // Hash of password verified via hashPass()
   passwordHash: 'b01f1c8d4ebda911',
 
-  // Optional Google Calendar embed URL once created
+  // Optional Google Calendar embed URL (kept empty while calendar is private)
   googleCalendarEmbedUrl: ''
 };
 
-// Ready to populate with photos from the "Zharia" Google Drive folder
-const PHOTOS = [];
+// Uniform 2xn window-grid photos (12 photos -> 2x6 exact grid)
+const PHOTOS = [
+  { src: 'photos/recuerdo-01.jpg', alt: 'Recuerdo 1 con Zharia' },
+  { src: 'photos/recuerdo-02.jpg', alt: 'Recuerdo 2 con Zharia' },
+  { src: 'photos/recuerdo-03.jpg', alt: 'Recuerdo 3 con Zharia' },
+  { src: 'photos/recuerdo-04.jpg', alt: 'Recuerdo 4 con Zharia' },
+  { src: 'photos/recuerdo-05.jpg', alt: 'Recuerdo 5 con Zharia' },
+  { src: 'photos/recuerdo-06.jpg', alt: 'Recuerdo 6 con Zharia' },
+  { src: 'photos/recuerdo-07.jpg', alt: 'Recuerdo 7 con Zharia' },
+  { src: 'photos/recuerdo-08.jpg', alt: 'Recuerdo 8 con Zharia' },
+  { src: 'photos/recuerdo-09.jpg', alt: 'Recuerdo 9 con Zharia' },
+  { src: 'photos/recuerdo-10.jpg', alt: 'Recuerdo 10 con Zharia' },
+  { src: 'photos/recuerdo-11.jpg', alt: 'Recuerdo 11 con Zharia' },
+  { src: 'photos/recuerdo-12.jpg', alt: 'Recuerdo 12 con Zharia' }
+];
 
-// Goals displayed in the Gantt-style timeline with direct Google Calendar links
+// Featured last photo (wider, displayed below the 2xn grid)
+const FEATURED_PHOTO = {
+  src: 'photos/primera-cita.jpg',
+  alt: 'Nuestra primera cita de noche',
+  caption: 'Gracias por haber sido siempre tú conmigo'
+};
+
+// Gantt timeline range: 2027-01-01 to 2027-05-03 (exclusive, covers full Terapia 6/6 week)
+const GANTT_RANGE = {
+  start: '2027-01-01',
+  end: '2027-05-03',
+  months: [
+    { label: 'Enero', start: '2027-01-01', end: '2027-02-01' },
+    { label: 'Febrero', start: '2027-02-01', end: '2027-03-01' },
+    { label: 'Marzo', start: '2027-03-01', end: '2027-04-01' },
+    { label: 'Abril', start: '2027-04-01', end: '2027-05-01' }
+  ]
+};
+
+// Goals synced 1-to-1 with the "Metas - Zharia" Google Calendar
 const GOALS = [
   {
-    title: 'Escucha y comunicación diaria',
-    status: 'En marcha',
+    title: 'Leer libro Z',
+    dateLabel: '1 ene – 31 ene 2027',
+    status: 'Mes completo',
     statusClass: 'status-en-marcha',
     barClass: 'bar-pink',
-    startWeek: 0,
-    spanWeeks: 4,
-    label: 'Todos los días',
-    startDate: '20261229T020000Z',
-    endDate: '20261229T023000Z',
-    details: 'Mantener comunicación honesta, paciente y presente con Zharia.'
+    barLabel: 'Enero completo',
+    startDate: '2027-01-01',
+    endDate: '2027-02-01',
+    eventUrl: 'https://www.google.com/calendar/event?eid=YWo4bGZ1MXZuY29la2hjMDM3Z2R1aWF1MjggODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
   },
   {
-    title: 'Nuestros miércoles sin falta',
-    status: 'Constante',
+    title: 'Escrito: cómo me sirve el libro Z en mi relación con Zharia',
+    dateLabel: '1 feb – 7 feb 2027',
+    status: '1.ª sem. feb',
     statusClass: 'status-constante',
     barClass: 'bar-magenta',
-    startWeek: 0,
-    spanWeeks: 4,
-    label: 'Cada miércoles',
-    startDate: '20261230T230000Z',
-    endDate: '20261231T020000Z',
-    details: 'Seguir cuidando y valorando nuestro tiempo especial cada miércoles.'
+    barLabel: 'Sem 1',
+    startDate: '2027-02-01',
+    endDate: '2027-02-08',
+    eventUrl: 'https://www.google.com/calendar/event?eid=N3Q3Y3FwZzY0dmttOGVnYnMydThnYWx1ZTQgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
   },
   {
-    title: 'Detalles y acciones constantes',
-    status: 'En marcha',
-    statusClass: 'status-en-marcha',
-    barClass: 'bar-coral',
-    startWeek: 0.5,
-    spanWeeks: 3,
-    label: 'Constancia semanal',
-    startDate: '20270102T180000Z',
-    endDate: '20270102T190000Z',
-    details: 'Demostrar con hechos, no solo palabras, cuánto me importas.'
-  },
-  {
-    title: 'Siguiente cita especial',
-    status: 'Próximo',
+    title: 'Ir a terapia (1/6)',
+    dateLabel: '15 feb – 21 feb 2027',
+    status: '3.ª sem. feb',
     statusClass: 'status-proximo',
-    barClass: 'bar-pink',
-    startWeek: 2,
-    spanWeeks: 2,
-    label: 'Planeación lista',
-    startDate: '20270110T000000Z',
-    endDate: '20270110T030000Z',
-    details: 'Preparar con esfuerzo y cariño nuestra próxima cita juntos.'
+    barClass: 'bar-coral',
+    barLabel: '1/6',
+    startDate: '2027-02-15',
+    endDate: '2027-02-22',
+    eventUrl: 'https://www.google.com/calendar/event?eid=b3JsOTFtZGQzbHF1YW0wbjI5cHBhdHVsMGcgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
+  },
+  {
+    title: 'Ir a terapia (2/6)',
+    dateLabel: '1 mar – 7 mar 2027',
+    status: 'Cada 2 sem.',
+    statusClass: 'status-proximo',
+    barClass: 'bar-coral',
+    barLabel: '2/6',
+    startDate: '2027-03-01',
+    endDate: '2027-03-08',
+    eventUrl: 'https://www.google.com/calendar/event?eid=MGM5ZDg5dXM5ZmE2czR2N2kyNjMxYWlhMGcgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
+  },
+  {
+    title: 'Ir a terapia (3/6)',
+    dateLabel: '15 mar – 21 mar 2027',
+    status: 'Cada 2 sem.',
+    statusClass: 'status-proximo',
+    barClass: 'bar-coral',
+    barLabel: '3/6',
+    startDate: '2027-03-15',
+    endDate: '2027-03-22',
+    eventUrl: 'https://www.google.com/calendar/event?eid=czJzcHR1c2Q4Zm40aXN2b2RnZG1razVqNzQgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
+  },
+  {
+    title: 'Ir a terapia (4/6)',
+    dateLabel: '29 mar – 4 abr 2027',
+    status: 'Cada 2 sem.',
+    statusClass: 'status-proximo',
+    barClass: 'bar-coral',
+    barLabel: '4/6',
+    startDate: '2027-03-29',
+    endDate: '2027-04-05',
+    eventUrl: 'https://www.google.com/calendar/event?eid=czRub2E0cGVzbXVmYjFjcHBtMjlqdWg0azggODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
+  },
+  {
+    title: 'Ir a terapia (5/6)',
+    dateLabel: '12 abr – 18 abr 2027',
+    status: 'Cada 2 sem.',
+    statusClass: 'status-proximo',
+    barClass: 'bar-coral',
+    barLabel: '5/6',
+    startDate: '2027-04-12',
+    endDate: '2027-04-19',
+    eventUrl: 'https://www.google.com/calendar/event?eid=djlrdGtkaDJlYjFmMWo1bmhmYm1lMTFnNWcgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
+  },
+  {
+    title: 'Ir a terapia (6/6)',
+    dateLabel: '26 abr – 2 may 2027',
+    status: 'Cada 2 sem.',
+    statusClass: 'status-proximo',
+    barClass: 'bar-coral',
+    barLabel: '6/6',
+    startDate: '2027-04-26',
+    endDate: '2027-05-03',
+    eventUrl: 'https://www.google.com/calendar/event?eid=dWEyNjRxb2QyaTEyYThsYWI2c2xmazNpODAgODcxM2RjOTY2YjQzZDg2NWE3ZDZjNjI0MGZjZjNlZjJlYzc4YjYzMzQxMGZjZjE1YWM1YTI1NjExMmU3MmEyZEBn'
   }
 ];
 
@@ -139,19 +211,14 @@ function pad2(n) {
   return String(n).padStart(2, '0');
 }
 
-function buildGoogleCalendarUrl(goal) {
-  const params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: goal.title,
-    dates: `${goal.startDate}/${goal.endDate}`,
-    details: goal.details
-  });
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+function isoDayToMs(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
 }
 
 // Export helpers when tested in Node
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { hashPass, computeElapsedFromStart, SITE_CONFIG };
+  module.exports = { hashPass, computeElapsedFromStart, SITE_CONFIG, GOALS, PHOTOS, FEATURED_PHOTO };
 }
 
 if (typeof document !== 'undefined') {
@@ -250,8 +317,15 @@ if (typeof document !== 'undefined') {
     cdSeconds.textContent = pad2(seconds);
   }
 
+  function openLightbox(src, alt, caption) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || 'Recuerdo con Zharia';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.remove('hidden');
+  }
+
   function renderGallery() {
-    if (!PHOTOS.length) {
+    if (!PHOTOS.length && !FEATURED_PHOTO) {
       galleryContainer.innerHTML = `
         <div class="gallery-empty">
           <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -264,82 +338,127 @@ if (typeof document !== 'undefined') {
       return;
     }
 
-    const grid = document.createElement('div');
-    grid.className = 'gallery-grid';
+    galleryContainer.innerHTML = '';
 
-    PHOTOS.forEach((photo) => {
+    if (PHOTOS.length) {
+      const grid = document.createElement('div');
+      grid.className = 'gallery-grid';
+
+      PHOTOS.forEach((photo) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'photo-card';
+        card.innerHTML = `
+          <img src="${photo.src}" alt="${photo.alt || 'Recuerdo con Zharia'}" loading="lazy" />
+          ${photo.caption ? `<p class="photo-caption">${photo.caption}</p>` : ''}
+        `;
+        card.addEventListener('click', () => openLightbox(photo.src, photo.alt, photo.caption));
+        grid.appendChild(card);
+      });
+
+      galleryContainer.appendChild(grid);
+    }
+
+    if (FEATURED_PHOTO) {
+      const wrap = document.createElement('div');
+      wrap.className = 'featured-photo-wrap';
+
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'photo-card';
+      card.className = 'featured-photo-card';
       card.innerHTML = `
-        <img src="${photo.src}" alt="${photo.caption || 'Recuerdo con Zharia'}" loading="lazy" />
-        ${photo.caption ? `<p class="photo-caption">${photo.caption}</p>` : ''}
+        <img src="${FEATURED_PHOTO.src}" alt="${FEATURED_PHOTO.alt}" loading="lazy" />
+        <p class="featured-photo-caption">${FEATURED_PHOTO.caption}<span class="featured-heart" aria-hidden="true">♥</span></p>
       `;
-      card.addEventListener('click', () => {
-        lightboxImg.src = photo.src;
-        lightboxImg.alt = photo.caption || 'Recuerdo con Zharia';
-        lightboxCaption.textContent = photo.caption || '';
-        lightbox.classList.remove('hidden');
-      });
-      grid.appendChild(card);
-    });
+      card.addEventListener('click', () =>
+        openLightbox(FEATURED_PHOTO.src, FEATURED_PHOTO.alt, FEATURED_PHOTO.caption)
+      );
 
-    galleryContainer.innerHTML = '';
-    galleryContainer.appendChild(grid);
+      wrap.appendChild(card);
+      galleryContainer.appendChild(wrap);
+    }
   }
 
   function renderGantt() {
+    const rangeStartMs = isoDayToMs(GANTT_RANGE.start);
+    const rangeEndMs = isoDayToMs(GANTT_RANGE.end);
+    const totalMs = rangeEndMs - rangeStartMs;
+
     const board = document.createElement('div');
     board.className = 'gantt-board';
 
     const header = document.createElement('div');
     header.className = 'gantt-header';
+
+    const monthsHtml = GANTT_RANGE.months
+      .map((m) => {
+        const leftPct = ((isoDayToMs(m.start) - rangeStartMs) / totalMs) * 100;
+        const widthPct = ((isoDayToMs(m.end) - isoDayToMs(m.start)) / totalMs) * 100;
+        return `<span class="gantt-month-label" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;">${m.label}</span>`;
+      })
+      .join('');
+
     header.innerHTML = `
       <span>Meta / compromiso</span>
-      <div class="gantt-weeks">
-        <span>Sem 1</span>
-        <span>Sem 2</span>
-        <span>Sem 3</span>
-        <span>Sem 4</span>
-      </div>
-      <span>Calendario</span>
+      <div class="gantt-months">${monthsHtml}</div>
+      <span>Calendar</span>
     `;
     board.appendChild(header);
 
+    const dividersHtml = GANTT_RANGE.months
+      .slice(1)
+      .map((m) => {
+        const leftPct = ((isoDayToMs(m.start) - rangeStartMs) / totalMs) * 100;
+        return `<span class="gantt-divider" style="left:${leftPct.toFixed(2)}%;"></span>`;
+      })
+      .join('');
+
     GOALS.forEach((goal) => {
-      const leftPct = (goal.startWeek / 4) * 100;
-      const widthPct = (goal.spanWeeks / 4) * 100;
-      const gcalUrl = buildGoogleCalendarUrl(goal);
+      const startMs = isoDayToMs(goal.startDate);
+      const endMs = isoDayToMs(goal.endDate);
+      const leftPct = ((startMs - rangeStartMs) / totalMs) * 100;
+      const widthPct = ((endMs - startMs) / totalMs) * 100;
 
       const row = document.createElement('div');
       row.className = 'gantt-row';
       row.innerHTML = `
         <div class="gantt-goal-info">
           <span class="gantt-goal-title">${goal.title}</span>
+          <span class="gantt-goal-dates">${goal.dateLabel}</span>
           <span class="gantt-status ${goal.statusClass}">${goal.status}</span>
         </div>
-        <div class="gantt-track" aria-label="${goal.title}: ${goal.label}">
-          <span class="gantt-grid-cell"></span>
-          <span class="gantt-grid-cell"></span>
-          <span class="gantt-grid-cell"></span>
-          <span class="gantt-grid-cell"></span>
-          <span class="gantt-bar ${goal.barClass}" style="left: ${leftPct}%; width: ${widthPct}%;">${goal.label}</span>
+        <div class="gantt-track" aria-label="${goal.title}: ${goal.dateLabel}">
+          ${dividersHtml}
+          <span class="gantt-bar ${goal.barClass}" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;" title="${goal.title} (${goal.dateLabel})">${goal.barLabel}</span>
         </div>
-        <a class="gcal-link" href="${gcalUrl}" target="_blank" rel="noopener noreferrer">
+        <a class="gcal-link" href="${goal.eventUrl}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          Agregar
+          Ver
         </a>
       `;
       board.appendChild(row);
     });
 
+    const legend = document.createElement('div');
+    legend.className = 'gantt-legend';
+    legend.innerHTML = `
+      <span class="legend-item"><span class="legend-dot bar-pink"></span>Lectura</span>
+      <span class="legend-item"><span class="legend-dot bar-magenta"></span>Escrito</span>
+      <span class="legend-item"><span class="legend-dot bar-coral"></span>Terapia (cada 2 semanas, 6 sesiones)</span>
+    `;
+
+    const note = document.createElement('p');
+    note.className = 'gantt-note';
+    note.textContent = 'Sincronizado con el calendario «Metas - Zharia» en Google Calendar (enero – mayo 2027).';
+
     ganttWrapper.innerHTML = '';
     ganttWrapper.appendChild(board);
+    ganttWrapper.after(legend, note);
 
     if (SITE_CONFIG.googleCalendarEmbedUrl) {
       calendarEmbedContainer.innerHTML = `<iframe src="${SITE_CONFIG.googleCalendarEmbedUrl}" title="Calendario de metas para Zharia"></iframe>`;

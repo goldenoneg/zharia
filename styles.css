@@ -638,18 +638,21 @@ body {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .photo-card {
+  display: block;
+  width: 100%;
   background: #ffffff;
   border: 1px solid var(--border-tile);
   border-radius: 18px;
-  padding: 10px 10px 14px;
+  padding: 10px;
   box-shadow: var(--shadow-tile);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
   text-align: center;
 }
 
@@ -660,16 +663,72 @@ body {
 
 .photo-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 12px;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.03);
 }
 
 .photo-caption {
-  margin: 10px 4px 0;
+  margin: 10px 4px 2px;
   font-size: 0.88rem;
   color: var(--text-muted);
+}
+
+.featured-photo-wrap {
+  margin-top: 22px;
+}
+
+.featured-photo-card {
+  display: block;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+  border: 1.5px solid rgba(240, 168, 204, 0.65);
+  border-radius: 24px;
+  padding: 16px 16px 26px;
+  box-shadow: 0 16px 42px rgba(214, 72, 140, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  text-align: center;
+}
+
+.featured-photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 50px rgba(214, 72, 140, 0.16);
+}
+
+.featured-photo-card img {
+  width: 100%;
+  max-width: 660px;
+  max-height: 760px;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto;
+}
+
+.featured-photo-caption {
+  margin: 20px auto 0;
+  max-width: 580px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.22rem, 2.8vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--text-serif);
+}
+
+.featured-heart {
+  color: var(--accent-coral);
+  font-style: normal;
+  margin-left: 4px;
 }
 
 /* Letter */
@@ -711,57 +770,72 @@ body {
 }
 
 .gantt-board {
-  min-width: 640px;
+  min-width: 680px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .gantt-header {
   display: grid;
-  grid-template-columns: 230px 1fr 124px;
+  grid-template-columns: 245px 1fr 94px;
   gap: 14px;
   align-items: center;
   padding: 0 4px 10px;
   border-bottom: 1px solid rgba(240, 180, 210, 0.55);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
-.gantt-weeks {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.gantt-months {
+  position: relative;
+  height: 18px;
+}
+
+.gantt-month-label {
+  position: absolute;
+  top: 0;
   text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-brand);
+  white-space: nowrap;
 }
 
 .gantt-row {
   display: grid;
-  grid-template-columns: 230px 1fr 124px;
+  grid-template-columns: 245px 1fr 94px;
   gap: 14px;
   align-items: center;
-  padding: 12px 4px;
-  border-radius: 16px;
+  padding: 10px 4px;
+  border-radius: 14px;
   transition: background 0.16s ease;
 }
 
 .gantt-row:hover {
-  background: rgba(255, 242, 248, 0.75);
+  background: rgba(255, 242, 248, 0.8);
 }
 
 .gantt-goal-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .gantt-goal-title {
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--text-brand);
-  line-height: 1.3;
+  line-height: 1.28;
+}
+
+.gantt-goal-dates {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .gantt-status {
@@ -769,8 +843,9 @@ body {
   align-self: flex-start;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  margin-top: 2px;
 }
 
 .status-en-marcha {
@@ -790,32 +865,32 @@ body {
 
 .gantt-track {
   position: relative;
-  height: 30px;
+  height: 28px;
   border-radius: 999px;
-  background: rgba(250, 224, 236, 0.55);
+  background: rgba(250, 224, 236, 0.5);
   overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
 }
 
-.gantt-grid-cell {
-  border-right: 1px dashed rgba(235, 162, 196, 0.45);
-}
-
-.gantt-grid-cell:last-child {
-  border-right: none;
+.gantt-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(230, 152, 188, 0.48);
+  pointer-events: none;
 }
 
 .gantt-bar {
   position: absolute;
   top: 4px;
   bottom: 4px;
+  min-width: 18px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 10px;
-  font-size: 0.72rem;
+  padding: 0 8px;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
@@ -841,12 +916,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 12px;
   border: 1px solid rgba(235, 162, 196, 0.7);
   background: #ffffff;
   color: var(--text-brand);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -857,6 +932,36 @@ body {
   transform: translateY(-1px);
   background: #fff5fa;
   box-shadow: 0 6px 14px rgba(214, 72, 140, 0.12);
+}
+
+.gantt-note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 .calendar-embed {
@@ -982,6 +1087,28 @@ body {
 
   .letter-quote {
     padding: 20px 18px;
+  }
+
+  .gallery-grid {
+    gap: 10px;
+  }
+
+  .photo-card {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .photo-card img {
+    border-radius: 10px;
+  }
+
+  .featured-photo-card {
+    padding: 10px 10px 20px;
+    border-radius: 18px;
+  }
+
+  .featured-photo-card img {
+    border-radius: 14px;
   }
 }
 
