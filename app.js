@@ -1,9 +1,9 @@
 'use strict';
 
 const SITE_CONFIG = {
-  // Temporary construction gate until 10:00 PM Mexico CST (UTC-6)
+  // Temporary construction gate until 10:00 PM Guasave, Sinaloa (UTC-7)
   constructionMode: true,
-  openAtISO: '2026-12-28T22:00:00-06:00',
+  openAtISO: '2026-12-28T22:00:00-07:00',
 
   // First date: January 24, 2026 at 00:00 Mexico CST (UTC-6)
   startYear: 2026,
